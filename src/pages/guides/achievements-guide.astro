@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import VerificationNote from '../../components/VerificationNote.astro';
+import { achievements, achievementsClaimedTotal } from '../../data/game';
+
+const title = 'Drunken Goddess Reflux: Full Achievement List & Unlock Conditions';
+const description =
+  'The complete Drunken Goddess Reflux achievement list with unlock conditions, the ones that are easiest to miss, and how achievements relate to endings.';
+
+const faq = [
+  {
+    q: 'How many achievements does Drunken Goddess Reflux have?',
+    a: `The list is usually quoted as ${achievementsClaimedTotal} entries. We are counting them in-game before publishing the full table, because the URL and the target keyword both depend on that number being right.`,
+  },
+  {
+    q: 'Do achievements unlock endings?',
+    a: 'Achievements do not unlock endings; they record them. The one useful exception is a hidden achievement: if one exists for a final scene, it is the clearest in-game signal that a gated ending is real.',
+  },
+  {
+    q: 'Are any achievements missable?',
+    a: 'Assume yes until the list is confirmed. Achievements tied to a single choice, a timed scene or a specific drink order are the usual suspects, and they are exactly what we flag in the table rather than leaving you to find out after the credits.',
+  },
+];
+
+const pagePath = '/guides/achievements-guide/';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={pagePath}
+  published="2026-12-09"
+  updated="2026-12-09"
+  breadcrumbs={[
+    { name: 'Guides', path: pagePath },
+    { name: 'Achievements', path: pagePath },
+  ]}
+  faq={faq}
+>
+  <div class="wrap">
+    <article class="page prose">
+      <h1>Drunken Goddess Reflux: full achievement list and unlock conditions</h1>
+
+      <div class="answer">
+        <p>
+          <strong>Short answer:</strong> the achievement list is widely quoted as
+          {achievementsClaimedTotal} entries, and the existing guide for it mostly
+          repeats names without explaining triggers. This page matches each
+          achievement to a concrete in-game action — and only publishes the ones we
+          have unlocked or seen unlocked ourselves.
+        </p>
+      </div>
+
+      <h2 id="list">The full achievement list</h2>
+      {achievements.length > 0 ? (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Achievement</th>
+                <th scope="col">How to unlock</th>
+                <th scope="col">Missable</th>
+              </tr>
+            </thead>
+            <tbody>
+              {achievements.map((achievement) => (
+                <tr>
+                  <td>{achievement.order}</td>
+                  <td><strong>{achievement.name}</strong></td>
+                  <td>{achievement.condition}</td>
+                  <td>{achievement.missable ? 'Yes' : 'No'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <>
+          <p>
+            The table fills in achievement by achievement, in the order we unlock
+            them. Each row gets a name, a trigger you can act on, and a missable flag
+            — a bare list of names helps nobody.
+          </p>
+          <VerificationNote>
+            <p>
+              First check on the list: count the entries on the Steam achievement
+              page. If the total is not {achievementsClaimedTotal}, this page's URL and
+              target keyword change too, so the count gets confirmed before anything
+              else is published here.
+            </p>
+          </VerificationNote>
+        </>
+      )}
+
+      <h2 id="missable">Achievements that are easiest to miss</h2>
+      <p>
+        Three patterns catch most players, and they are worth watching for even
+        before the per-achievement table is live:
+      </p>
+      <ul>
+        <li>
+          <strong>Single-choice achievements.</strong> One line of dialogue decides
+          it, and there is no second attempt inside the same run.
+        </li>
+        <li>
+          <strong>Order-based achievements.</strong> In a game built around drinks,
+          achievements for serving a specific combination are usually tied to one
+          scene rather than to free play.
+        </li>
+        <li>
+          <strong>Completion achievements.</strong> "See every ending" style entries
+          sit at the end of a long chain; missing one scene means a whole extra run.
+        </li>
+      </ul>
+      <p>
+        The finished page will carry a dedicated "five easiest to miss" section with
+        the exact scenes. We are not guessing at those five in advance.
+      </p>
+
+      <h2 id="faq">Achievements FAQ</h2>
+      <Faq items={faq} />
+
+      <Related
+        links={[
+          { href: '/endings/all-endings-guide/', label: 'All endings and the count dispute' },
+          { href: '/endings/true-ending/', label: 'Is there a true ending?' },
+          { href: '/about/', label: 'How this site sources and dates facts' },
+        ]}
+      />
+    </article>
+  </div>
+</BaseLayout>

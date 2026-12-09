@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drunkengoddessguide.com/sitemap-index.xml

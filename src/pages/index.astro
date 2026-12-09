@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InfoGrid from '../components/InfoGrid.astro';
+import Faq from '../components/Faq.astro';
+import { infoCards, game } from '../data/game';
+
+const title = 'Drunken Goddess Reflux: Guides, Endings & Drinks';
+const description =
+  'Fact-checked guides for Drunken Goddess Reflux: every ending, the full achievement list, drinks and cards. Each page shows when it was last verified.';
+
+const faq = [
+  {
+    q: 'Is Drunken Goddess Reflux the same game as PUKEY GODDESS SHOT TRICK?',
+    a: 'Yes. PUKEY GODDESS SHOT TRICK and WHO YOU are alternate names used for Drunken Goddess Reflux. Guides written under those names describe the same game, which is why you will see three different titles for one release.',
+  },
+  {
+    q: 'When was Drunken Goddess Reflux released?',
+    a: 'It released on December 8, 2026, on PC via Steam.',
+  },
+  {
+    q: 'How much does Drunken Goddess Reflux cost?',
+    a: 'The Steam listing shows HK$27.00 at the time of writing. Prices are set per region, so check your own store page before buying, and keep an eye out for a launch discount in the first week.',
+  },
+  {
+    q: 'How many endings does Drunken Goddess Reflux have?',
+    a: 'Guides disagree: 7, 10 and 11 are all in circulation, and the gap comes from whether routes and ruin variants are counted as endings. We are counting every ending in-game and record each published claim with its source on the endings guide.',
+  },
+];
+
+const startCards = [
+  {
+    tag: 'Start here',
+    href: '/endings/all-endings-guide/',
+    title: 'All endings, and why the counts disagree',
+    copy: 'The four claims (7 / 10 / 11 / all seven), where each one came from, and what we could confirm ourselves.',
+  },
+  {
+    tag: 'Endings',
+    href: '/endings/true-ending/',
+    title: 'Is there a true ending?',
+    copy: 'What players mean by "true ending", what the game actually gates, and how to prepare a run that can reach it.',
+  },
+  {
+    tag: 'Completion',
+    href: '/guides/achievements-guide/',
+    title: 'The full achievement list',
+    copy: 'Every achievement quoted as 35 entries, matched to a concrete in-game action — no guesses, no copied lists.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/" faq={faq}>
+  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Unofficial fan guide · launch week</p>
+      <h1>{game.title}</h1>
+      <p class="aka">
+        Also known as <strong>PUKEY GODDESS SHOT TRICK</strong> and
+        <strong>WHO YOU</strong>
+      </p>
+      <p class="dev">Developed and published by {game.developer}</p>
+      <p class="lede">
+        This site covers one game and nothing else. Every page answers a single
+        question — how many endings there are, how to unlock them, what the
+        achievements require — and every page tells you when it was last checked
+        against the game itself.
+      </p>
+    </div>
+
+    <InfoGrid cards={infoCards} />
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 class="section-title">Where to start</h2>
+      <p class="section-sub">
+        Three pages do most of the work. They are the ones we finished first, and
+        the ones we re-check most often.
+      </p>
+      <div class="card-grid">
+        {
+          startCards.map((card) => (
+            <a class="card" href={card.href}>
+              <span class="tag">{card.tag}</span>
+              <h3>{card.title}</h3>
+              <p>{card.copy}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose" style="max-width: 68ch;">
+      <h2 class="section-title">How this site handles disagreement</h2>
+      <p>
+        Launch-week guides copy each other, and the copies drift. For this game the
+        drift is visible: the best-known guide sites currently give three different
+        ending totals, and at least one quotes a date range from before the game
+        existed. Instead of picking a number and repeating it, we keep the claim,
+        the source, and our own status side by side.
+      </p>
+      <p>
+        That means a page here can say "not verified yet" — and will, rather than
+        fill the gap with something that sounds confident. The
+        <a href="/about/#fact-sourcing">Fact-Sourcing Policy</a> explains the four
+        source tiers we use and how corrections are handled.
+      </p>
+      <p>
+        Two practical consequences. First, every page carries a
+        <strong>Last verified</strong> date, updated whenever we re-run the check.
+        Second, guides are published one at a time. A page that is not finished is
+        not online, because a thin page helps nobody and the count of thin pages is
+        exactly what search engines punish on a new domain.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose" style="max-width: 68ch;">
+      <h2 class="section-title">Frequently asked</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+</BaseLayout>

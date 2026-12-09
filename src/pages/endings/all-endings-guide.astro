@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Related from '../../components/Related.astro';
+import Faq from '../../components/Faq.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import VerificationNote from '../../components/VerificationNote.astro';
+import { endingClaims, endings } from '../../data/game';
+
+const title = 'Drunken Goddess Reflux: All Endings & How to Unlock Every Route';
+const description =
+  'Guides claim 7, 10 and 11 endings for Drunken Goddess Reflux. We track every claim, its source and what we could verify in-game, plus how each ending is triggered.';
+
+const faq = [
+  {
+    q: 'How many endings does Drunken Goddess Reflux have?',
+    a: 'Published guides currently give three different totals — 7, 10 and 11 — because they count different things: distinct ending scenes, branching routes, and variant outcomes such as ruin states. We count distinct ending scenes only, and we publish the number once we have seen each one in the retail build.',
+  },
+  {
+    q: 'Can you get every ending in one playthrough?',
+    a: 'Treat that as unlikely until it is confirmed. Games with this many branching outcomes usually lock at least one ending behind a choice made earlier in the run. Keep a manual save before the final stretch so you can branch without replaying the whole game.',
+  },
+  {
+    q: 'How long does it take to see all endings?',
+    a: 'We have not measured it yet, and we will not publish a playtime we have not timed. The page will show a measured range once the full set of endings is confirmed.',
+  },
+];
+
+const pagePath = '/endings/all-endings-guide/';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={pagePath}
+  published="2026-12-09"
+  updated="2026-12-09"
+  breadcrumbs={[
+    { name: 'Endings', path: pagePath },
+    { name: 'All endings guide', path: pagePath },
+  ]}
+  faq={faq}
+>
+  <div class="wrap">
+    <article class="page prose">
+      <h1>All endings in Drunken Goddess Reflux — and why the counts disagree</h1>
+
+      <div class="answer">
+        <p>
+          <strong>Short answer:</strong> the game has multiple endings, and every
+          published total counts them differently. The most-cited guides say 7, 10
+          and 11. Below is each claim, where it came from, and what we could confirm
+          ourselves — so "100% complete" means something specific instead of
+          whatever number you happened to read first.
+        </p>
+      </div>
+
+      <h2 id="how-many">How many endings does Drunken Goddess Reflux have?</h2>
+      <p>
+        No single figure is safe to quote yet, so this page does not pretend
+        otherwise. What it does is keep the claims apart: what each source says, and
+        what that number appears to include.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Published claim</th>
+              <th scope="col">Source</th>
+              <th scope="col">What the number counts</th>
+              <th scope="col">Our status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              endingClaims.map((claim) => (
+                <tr>
+                  <td><strong>{claim.claim}</strong></td>
+                  <td>{claim.source}</td>
+                  <td>{claim.counts}</td>
+                  <td><StatusBadge status={claim.status} /></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+        <caption>
+          "What the number counts" is our reading of each source, not a claim the
+          source makes about itself. Sources are listed for comparison; we do not
+          copy their counts.
+        </caption>
+      </div>
+
+      <h2 id="why">Why the ending counts don't match</h2>
+      <p>
+        When four guides give four numbers for the same game, the numbers are
+        usually measuring different things. Three culprits account for almost all of
+        it:
+      </p>
+      <ul>
+        <li>
+          <strong>Routes versus endings.</strong> A route is a path through the
+          story; several routes can end in the same final scene. Count routes and
+          you get a bigger number than the cutscenes you actually see.
+        </li>
+        <li>
+          <strong>Variant states.</strong> Some games change the final scene based on
+          a status you carry into it — a "ruin" style outcome that recolours an
+          ending rather than adding a new one. Whether those count is a judgement
+          call, and different guides make it differently.
+        </li>
+        <li>
+          <strong>Achievements.</strong> Achievement lists often include names that
+          read like ending names. A guide built from the achievement list will quote
+          a total that no ending scene corresponds to.
+        </li>
+      </ul>
+      <p>
+        The practical fix is to pick one definition and check it against the game:
+        count <strong>distinct final scenes you can reach in a single run</strong>.
+        Everything else — route counts, ruin variants, achievement names — gets
+        labelled as such instead of folded into the headline number.
+      </p>
+
+      <h2 id="list">All endings and how to unlock them</h2>
+      {endings.length > 0 ? (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Ending</th>
+                <th scope="col">How to trigger</th>
+                <th scope="col">Missable</th>
+              </tr>
+            </thead>
+            <tbody>
+              {endings.map((ending) => (
+                <tr>
+                  <td>{ending.order}</td>
+                  <td><strong>{ending.name}</strong></td>
+                  <td>{ending.trigger}</td>
+                  <td>{ending.missable ? 'Yes' : 'No'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <>
+          <p>
+            We are running each route on a fresh save and recording three things per
+            ending: the trigger, the choice that locks it out, and the scene that
+            confirms it. Entries appear here as each one is confirmed in the retail
+            build.
+          </p>
+          <VerificationNote>
+            <p>
+              This table stays empty until we have seen the ending ourselves. We will
+              not list an ending copied from another guide, because a wrong trigger is
+              worse for you than no trigger.
+            </p>
+            <p>
+              The claim comparison above is already live and already sourced, so you
+              can judge the competing totals while the in-game pass finishes.
+            </p>
+          </VerificationNote>
+        </>
+      )}
+
+      <h2 id="missable">Which endings are easiest to miss</h2>
+      <p>
+        In games with route-based endings, the missable ones almost always come from
+        the same three places: a timed choice, an optional scene that quietly sets a
+        flag, and a resource decision (here, the drink system) that only matters
+        later.
+      </p>
+      <p>
+        Until the per-ending list is confirmed, the reliable habit is to keep a
+        manual save at the start of the final stretch. That way a locked-out route
+        costs you minutes, not a full replay.
+      </p>
+
+      <h2 id="faq">Endings FAQ</h2>
+      <Faq items={faq} />
+
+      <Related
+        links={[
+          { href: '/endings/true-ending/', label: 'Is there a true ending?' },
+          { href: '/guides/achievements-guide/', label: 'Full achievement list' },
+          { href: '/about/', label: 'How this site sources and dates facts' },
+        ]}
+      />
+    </article>
+  </div>
+</BaseLayout>

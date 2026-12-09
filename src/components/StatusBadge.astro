@@ -1,0 +1,13 @@
+---
+import type { Status } from '../data/game';
+
+interface Props {
+  status: Status;
+  label?: string;
+}
+
+const { status, label } = Astro.props;
+const text = label ?? (status === 'verified' ? 'Verified' : 'Verifying');
+---
+
+<span class:list={['badge', { 'badge--pending': status === 'pending' }]}>{text}</span>

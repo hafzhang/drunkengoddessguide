@@ -1,0 +1,24 @@
+---
+import { SITE } from '../consts';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="disclaimer">
+      <strong>Unofficial fan site.</strong> Drunken Goddess Reflux and all related names
+      are trademarks of their respective owners. This site is not affiliated with,
+      endorsed by, or sponsored by Alliance Arts or any platform holder. Screenshots
+      are used for commentary and guide purposes only.
+    </p>
+    <nav aria-label="Footer">
+      <a href="/about/">About</a>
+      <a href="/about/#fact-sourcing">Fact-Sourcing Policy</a>
+      <a href="/endings/all-endings-guide/">Endings</a>
+      <a href="/guides/achievements-guide/">Achievements</a>
+      <a href="/sitemap-index.xml">Sitemap</a>
+    </nav>
+    <p class="copyright">© {year} {SITE.name}. All original text is written and verified in-house.</p>
+  </div>
+</footer>

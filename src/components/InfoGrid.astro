@@ -1,0 +1,34 @@
+---
+import StatusBadge from './StatusBadge.astro';
+import type { Status } from '../data/game';
+
+interface Card {
+  label: string;
+  value: string;
+  note?: string;
+  href?: string | null;
+  status: Status;
+}
+
+interface Props {
+  cards: Card[];
+}
+
+const { cards } = Astro.props;
+---
+
+<div class="info-grid">
+  {
+    cards.map((card) => {
+      const Wrapper = card.href ? 'a' : 'div';
+      return (
+        <Wrapper class="info-card" href={card.href ?? undefined}>
+          <span class="info-label">{card.label}</span>
+          <span class="info-value">{card.value}</span>
+          {card.note && <span class="info-note">{card.note}</span>}
+          <StatusBadge status={card.status} />
+        </Wrapper>
+      );
+    })
+  }
+</div>

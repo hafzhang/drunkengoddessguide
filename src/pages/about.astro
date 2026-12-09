@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Related from '../components/Related.astro';
+import { SITE } from '../consts';
+
+const title = 'About & Fact-Sourcing Policy — Drunken Goddess Guide';
+const description =
+  'Who runs this guide, how facts are sourced and dated, how corrections work, and our non-affiliation and mature-content statements.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path="/about/"
+  breadcrumbs={[{ name: 'About', path: '/about/' }]}
+>
+  <div class="wrap">
+    <article class="page prose" style="max-width: 68ch;">
+      <h1>About this site</h1>
+      <p>
+        Drunken Goddess Guide is an independent, unofficial fan resource for
+        <strong>Drunken Goddess Reflux</strong>. It is written and maintained by
+        one person plus a copy of the game, and it covers nothing else. It is not
+        affiliated with, endorsed by, or sponsored by Alliance Arts or any platform
+        holder, and it does not use the game's logo to imply otherwise.
+      </p>
+
+      <h2 id="fact-sourcing">Fact-Sourcing Policy</h2>
+      <p>
+        Launch-week information is noisy: store pages change, videos are from
+        pre-release builds, and guides copy each other. Every factual claim on this
+        site is sorted into one of four tiers, and the tier decides how it is
+        worded.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Source</th>
+              <th scope="col">How it appears on the site</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td>Our own playthrough of the retail build</td>
+              <td>Stated plainly, with a Last verified date and often a screenshot.</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td>Official store pages and publisher channels</td>
+              <td>Quoted with the date we read it; prices and dates are re-checked before publication.</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td>Community findings (Steam guides, wikis, forums)</td>
+              <td>Attributed to the source, described as unconfirmed, never merged into our own voice.</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td>Not yet verified</td>
+              <td>Marked "Verifying" or left unpublished. We do not fill gaps with guesses.</td>
+            </tr>
+          </tbody>
+        </table>
+        <caption>
+          Tier 4 exists because the opposite — publishing a confident guess — is how
+          most launch-week guides get things wrong.
+        </caption>
+      </div>
+
+      <h2>How pages are dated</h2>
+      <p>
+        Every article shows <strong>Published</strong> and <strong>Last verified</strong>.
+        The second date is the day we last checked the page's central claim against
+        the game or the store page — not the day we edited a typo. If a page says
+        "Last verified: 2026-12-09", the ending count, price or achievement list on
+        it was checked that day.
+      </p>
+      <p>
+        When we get something wrong, we fix it, change the verification date, and —
+        where the error was material — note what changed. A guide site that silently
+        rewrites history is not worth citing.
+      </p>
+
+      <h2>Mature content</h2>
+      <p>
+        Drunken Goddess Reflux carries mature-content tags, including sexual content
+        and heavy drinking. Screenshots on this site are chosen and cropped to
+        explain mechanics and endings. We do not publish explicit frames, and we do
+        not distribute asset packs or wallpapers. Game imagery is used for
+        commentary and reference only, not to pass this site off as official.
+      </p>
+
+      <h2>Corrections and contact</h2>
+      <p>
+        If you find an error, or you have a verified detail we are missing, email
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Include the page URL and,
+        if you can, how you checked it — a screenshot or a save file description
+        helps more than a general "this is wrong".
+      </p>
+
+      <Related
+        links={[
+          { href: '/endings/all-endings-guide/', label: 'All endings and the count dispute' },
+          { href: '/guides/achievements-guide/', label: 'Full achievement list' },
+          { href: '/endings/true-ending/', label: 'Is there a true ending?' },
+        ]}
+      />
+    </article>
+  </div>
+</BaseLayout>

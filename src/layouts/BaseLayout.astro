@@ -1,0 +1,152 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../consts';
+import '../styles/global.css';
+
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  published?: string;
+  updated?: string;
+  breadcrumbs?: Crumb[];
+  faq?: Faq[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  published,
+  updated,
+  breadcrumbs = [],
+  faq = [],
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(path, SITE.url).toString();
+const ogImage = new URL('/images/og-default.png', SITE.url).toString();
+
+type Json = Record<string, unknown>;
+const graph: Json[] = [
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    description: SITE.description,
+    inLanguage: 'en',
+  },
+];
+
+if (published) {
+  graph.push({
+    '@type': 'Article',
+    '@id': `${canonical}#article`,
+    headline: title,
+    description,
+    datePublished: published,
+    dateModified: updated ?? published,
+    inLanguage: 'en',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    author: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  });
+}
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumbs`,
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: new URL(crumb.path, SITE.url).toString(),
+    })),
+  });
+}
+
+if (faq.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+
+const hasMetaLine = Boolean(published);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta name="theme-color" content="#fbf8f3" />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      {breadcrumbs.length > 0 && <Breadcrumbs crumbs={breadcrumbs} />}
+      {
+        hasMetaLine && (
+          <div class="wrap">
+            <div class="meta-line">
+              <span>
+                <strong>Published:</strong>
+                <time datetime={published}>{published}</time>
+              </span>
+              <span>
+                <strong>Last verified:</strong>
+                <time datetime={updated ?? published}>{updated ?? published}</time>
+              </span>
+            </div>
+          </div>
+        )
+      }
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

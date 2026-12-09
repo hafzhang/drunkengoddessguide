@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found — Drunken Goddess Guide"
+  description="That page does not exist yet. Guides are published one at a time; the endings guide is the place to start."
+  path="/404/"
+  noindex={true}
+>
+  <div class="wrap">
+    <article class="page prose" style="max-width: 60ch;">
+      <h1>404 — this page is not up yet</h1>
+      <p>
+        Guides here are published one at a time, only after the facts are checked.
+        If a link brought you to a page that does not exist, it is probably planned
+        but not finished.
+      </p>
+      <p>
+        Start with <a href="/endings/all-endings-guide/">the endings guide</a>, or
+        read <a href="/about/">how this site sources and dates its facts</a>.
+      </p>
+      <p><a href="/">Back to the homepage</a></p>
+    </article>
+  </div>
+</BaseLayout>
